@@ -1,0 +1,12 @@
+{
+  "name": "ikuai-api-explorer",
+  "version": "1.0.0",
+  "description": "爱快软路由 API 探测与 SDK 封装",
+  "type": "module",
+  "main": "ikuai-sdk.js",
+  "scripts": {
+    "explore": "node explore-apis.js",
+    "docs": "node generate-docs.js"
+  },
+  "dependencies": {}
+}

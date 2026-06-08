@@ -1,0 +1,3223 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爱快软路由 API 文档</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-card: #1c2333;
+  --bg-card-hover: #242d3d;
+  --bg-sidebar: #0d1117;
+  --border: #30363d;
+  --border-light: #21262d;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --accent: #0066ff;
+  --accent-glow: rgba(0, 102, 255, 0.15);
+  --accent-dim: rgba(0, 102, 255, 0.4);
+  --accent-cyan: #00ffff;
+  --accent-cyan-glow: rgba(0, 255, 255, 0.12);
+  --success: #3fb950;
+  --warning: #d29922;
+  --error: #f85149;
+  --code-bg: #0d1117;
+  --scrollbar: #30363d;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f6f8fa;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f3f4f6;
+  --bg-sidebar: #f6f8fa;
+  --border: #d0d7de;
+  --border-light: #e8eaed;
+  --text-primary: #1f2328;
+  --text-secondary: #656d76;
+  --text-muted: #8c959f;
+  --accent: #0066ff;
+  --accent-glow: rgba(0, 102, 255, 0.1);
+  --accent-dim: rgba(0, 102, 255, 0.3);
+  --accent-cyan: #00b8b8;
+  --accent-cyan-glow: rgba(0, 184, 184, 0.1);
+  --code-bg: #f6f8fa;
+  --scrollbar: #c1c7cd;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 3px; }
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow: hidden;
+}
+.sidebar-header {
+  padding: 20px 18px 16px;
+  border-bottom: 2px solid #0066ff;
+}
+.sidebar-header h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sidebar-header h1 .logo-icon {
+  width: 28px;
+  height: 28px;
+  background: #0066ff;
+  border-radius: 6px;
+  box-shadow: 0 0 12px rgba(0, 102, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 800;
+}
+.sidebar-header .subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  padding-left: 36px;
+}
+.sidebar-search {
+  padding: 12px 14px;
+  position: relative;
+}
+.sidebar-search input {
+  width: 100%;
+  padding: 8px 12px 8px 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.sidebar-search input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+.sidebar-search .search-icon {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+.search-badge {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--border);
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0 20px;
+}
+.sidebar-section {
+  padding: 0 14px;
+}
+.sidebar-section-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 16px 4px 6px;
+}
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.15s;
+  position: relative;
+}
+.sidebar-item:hover { background: var(--bg-card); color: var(--text-primary); }
+.sidebar-item:hover .func-name-cyan { color: var(--accent-cyan); }
+.sidebar-item.active {
+  background: var(--accent-glow);
+  color: var(--accent);
+  font-weight: 500;
+}
+.sidebar-item .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sidebar-item .dot.on { background: var(--success); }
+.sidebar-item .dot.off { background: var(--text-muted); }
+.sidebar-item .count {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  background: var(--border);
+  padding: 0 6px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+.main-header {
+  padding: 28px 36px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.main-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.main-header .stats {
+  display: flex;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.main-header .stats span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.main-header .stats strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+/* Content */
+.content {
+  padding: 24px 36px 60px;
+  max-width: 960px;
+}
+.content-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+.content-empty .big-icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.3; }
+.content-empty h3 { font-size: 1.1rem; margin-bottom: 6px; color: var(--text-secondary); }
+
+/* Module Card */
+.module-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.module-card:hover { border-color: var(--border-light); }
+.module-card-header {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  cursor: pointer;
+  user-select: none;
+  gap: 12px;
+}
+.module-card-header .left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+.module-card .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+.module-card .status-dot.supported { background: var(--success); }
+.module-card .status-dot.unsupported { background: var(--text-muted); }
+.module-card .func-name {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.3;
+}
+.module-card .func-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+.module-card .badge-group {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.module-card .badge {
+  font-size: 0.65rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+.badge-show { background: rgba(63,185,80,0.12); color: var(--success); }
+.badge-add { background: rgba(56,139,253,0.12); color: #58a6ff; }
+.badge-edit { background: rgba(210,153,34,0.12); color: var(--warning); }
+.badge-del { background: rgba(248,81,73,0.12); color: var(--error); }
+.badge-set { background: rgba(163,113,247,0.12); color: #a371f7; }
+
+.module-card-toggle {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.module-card.open .module-card-toggle { transform: rotate(180deg); }
+
+/* Card Body */
+.module-card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.module-card.open .module-card-body { max-height: 4000px; }
+.module-card-body-inner {
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--border);
+}
+.body-section { margin-top: 16px; }
+.body-section h4 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* Code blocks */
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+}
+.code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+.code-block-header .copy-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  transition: all 0.15s;
+}
+.code-block-header .copy-btn:hover {
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+.code-block pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  tab-size: 2;
+}
+
+/* JSON key/value coloring */
+.code-block .jk { color: #79c0ff; }
+.code-block .jv { color: #a5d6ff; }
+.code-block .js { color: #a5d6ff; }
+.code-block .jn { color: #79c0ff; }
+.code-block .jb { color: #d2a8ff; }
+.code-block .jp { color: #d2a8ff; }
+.code-block .jc { color: #8b949e; }
+
+/* Params table */
+.params-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.params-table th {
+  text-align: left;
+  padding: 8px 10px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.params-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+}
+.params-table tr:last-child td { border-bottom: none; }
+.params-table .cell-name { font-family: var(--font-mono); font-size: 0.78rem; white-space: nowrap; }
+.params-table .cell-type { color: var(--text-muted); font-size: 0.75rem; white-space: nowrap; }
+.params-table .cell-desc { color: var(--text-secondary); }
+
+/* Write test result */
+.write-test-result {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+}
+.write-test-result.success { background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.2); }
+.write-test-result.fail { background: rgba(248,81,73,0.08); border: 1px solid rgba(248,81,73,0.2); }
+.write-test-result h5 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Request info line */
+.request-info {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.request-info .method {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #58a6ff;
+}
+.request-info .url {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* Highlight match */
+.highlight-match {
+  background: rgba(0,102,255,0.25);
+  padding: 1px 3px;
+  border-radius: 2px;
+}
+
+/* Unsupport badge */
+.unsupported-msg {
+  padding: 8px 14px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    width: 260px;
+    transition: left 0.3s;
+  }
+  .sidebar.open { left: 0; }
+  .main-header { padding: 20px 20px 16px; }
+  .content { padding: 16px 20px 40px; }
+  .mobile-menu-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 1.2rem;
+  }
+}
+.mobile-menu-btn { display: none; }
+
+/* Sidebar overlay */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 99;
+}
+.sidebar.open ~ .sidebar-overlay { display: block; }
+
+/* Loading */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-right-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-bottom: 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h1><span class="logo-icon">K</span> 爱快API文档</h1>
+    <div class="subtitle">iKuai Router API Reference</div>
+  </div>
+  <div class="sidebar-search">
+    <span class="search-icon">&#128269;</span>
+    <input type="text" id="searchInput" placeholder="搜索API..." autocomplete="off">
+    <span class="search-badge">/</span>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav"></nav>
+</nav>
+
+<!-- Main -->
+<main class="main">
+  <div class="main-header">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">&#9776;</button>
+      <div>
+        <h2 id="pageTitle">所有 API</h2>
+        <div class="stats" id="headerStats"></div>
+      </div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" title="切换主题">&#9790; 主题</button>
+  </div>
+  <div class="content" id="content">
+    <div class="loading">
+      <div class="loading-spinner"></div>
+      <span>加载 API 数据中...</span>
+    </div>
+  </div>
+</main>
+
+<script>
+// ============================================
+// DATA (embedded from api-data.json)
+// ============================================
+const API_DATA = {
+  "meta": {
+    "router_url": "http://10.10.10.1",
+    "generated_at": "2026-06-07T04:53:24.292Z",
+    "total_modules": 78,
+    "supported_modules": 18,
+    "sdk_version": "1.0.0"
+  },
+  "login_info": {
+    "url": "/Action/login",
+    "method": "POST",
+    "content_type": "application/json",
+    "params": [
+      {
+        "name": "username",
+        "type": "string",
+        "desc": "登录用户名",
+        "example": "admin",
+        "location": "json_body"
+      },
+      {
+        "name": "passwd",
+        "type": "string",
+        "desc": "密码的 MD5 值",
+        "example": "e10adc3949ba59abbe56e057f20f883e",
+        "location": "json_body"
+      },
+      {
+        "name": "pass",
+        "type": "string",
+        "desc": "密码校验值（可用 MD5 或 base64(\"salt_11\"+密码)）",
+        "example": "e10adc3949ba59abbe56e057f20f883e",
+        "location": "json_body"
+      },
+      {
+        "name": "remember_password",
+        "type": "boolean",
+        "desc": "是否记住密码",
+        "example": true,
+        "location": "json_body"
+      }
+    ],
+    "login_methods": [
+      {
+        "name": "md5",
+        "desc": "pass 与 passwd 相同，均为密码的 MD5",
+        "example": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      {
+        "name": "salt_11",
+        "desc": "pass 为 base64(\"salt_11\" + 密码)",
+        "example": "c2FsdF8xMWFiY2RlZmdoaWprbA=="
+      }
+    ],
+    "response_example": {
+      "Result": 10000,
+      "ErrMsg": "Success"
+    }
+  },
+  "modules": [
+    {
+      "func_name": "system",
+      "category": "系统",
+      "desc": "系统基本信息（版本、运行时间、硬件信息）",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "sysstat",
+      "category": "系统",
+      "desc": "系统实时状态（CPU、内存、连接数、流量）",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "syslog",
+      "category": "系统",
+      "desc": "系统日志",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "disk",
+      "category": "系统",
+      "desc": "磁盘信息",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "disk_log",
+      "category": "系统",
+      "desc": "磁盘日志配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "reboot",
+      "category": "系统",
+      "desc": "重启计划（仅查询）",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "sys_ctrl",
+      "category": "系统",
+      "desc": "系统控制设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "ifname",
+      "category": "系统",
+      "desc": "网络接口名称列表",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "interface",
+      "category": "系统",
+      "desc": "接口流量统计",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "system_opt",
+      "category": "系统",
+      "desc": "系统优化设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "remote_access",
+      "category": "系统",
+      "desc": "远程访问设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "time_set",
+      "category": "系统",
+      "desc": "时间设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "upgrade",
+      "category": "系统",
+      "desc": "系统升级（仅查询）",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "upgrade",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Object: {\"auto_upgrade_lib_dpi\":1,\"auto_upgrade_lib_im\":1,\"auto_upgrade_lib_domain\":1,\"a"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": {
+            "auto_upgrade_lib_dpi": 1,
+            "auto_upgrade_lib_im": 1,
+            "auto_upgrade_lib_domain": 1,
+            "auto_upgrade_sec": 1,
+            "libproto_ver": "2.0.467",
+            "libaudit_ver": "2.1.17",
+            "libdomain_ver": "2.1.0",
+            "system_ver": "3.7.21",
+            "build_date": "202508211345",
+            "new_libproto_ver": "2.0.467",
+            "new_libaudit_ver": "2.1.17",
+            "new_libdomain_ver": "2.1.0",
+            "new_system_ver": "3.7.23",
+            "new_build_date": "202606021826",
+            "update_content": "新增：\n1.升级v4.0正式版确认界面，增加快捷备份本机配置",
+            "ignore_upgrade_ver": "",
+            "bootguide": "hd"
+          }
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "backup",
+      "category": "系统",
+      "desc": "备份与还原（仅查询）",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "backup",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[8]",
+          "data[0]_fields": [
+            "name",
+            "date"
+          ],
+          "total": "number: 8"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "name": "2026-06-07-122314.bak",
+              "date": "2026-06-07 12:23:15"
+            },
+            {
+              "name": "2025-10-10-173755.bak",
+              "date": "2025-10-10 17:37:55"
+            },
+            "... 共 8 条"
+          ],
+          "total": 8
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "show_page",
+      "category": "网络",
+      "desc": "首页概览信息",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "wan",
+      "category": "网络",
+      "desc": "WAN 口配置（支持写操作）",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "wan",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[2]",
+          "data[0]_fields": [
+            "opt_type61",
+            "wifi_wisp",
+            "wifi_bssid",
+            "wifi_ssid",
+            "wifi_psk",
+            "ip_mask",
+            "gateway",
+            "username",
+            "policy",
+            "passwd",
+            "timing_rst_switch",
+            "timing_rst_week",
+            "timing_rst_time",
+            "cycle_rst_time",
+            "lte_antenna_switch",
+            "bandlist_5g",
+            "sim_switch",
+            "pppoe_ass_switch",
+            "ass_multi_total",
+            "ass_disc_rst_switch",
+            "ass_rst_check_week",
+            "ass_rst_check_time",
+            "ass_rst_check_interval",
+            "ass_rst_disc_num",
+            "ass_rst_disc_norestart",
+            "ass_check_errip_switch",
+            "ass_check_errip_list",
+            "pppoe_check_errip_switch",
+            "pppoe_check_errip_list",
+            "pppoe_status",
+            "dhcp_status",
+            "lte_pincode",
+            "pppoe_ip_addr",
+            "pppoe_netmask",
+            "pppoe_gateway",
+            "pppoe_updatetime",
+            "pppoe_dns1",
+            "pppoe_dns2",
+            "pppoe_macremote",
+            "dhcp_ip_addr",
+            "dhcp_netmask",
+            "dhcp_gateway",
+            "dhcp_updatetime",
+            "dhcp_dns1",
+            "dhcp_dns2",
+            "dhcp_lease",
+            "lte_dialnum",
+            "lte_apn",
+            "lte_mode",
+            "lte_service",
+            "linkmode",
+            "enable_ipv6",
+            "qos_switch",
+            "check_link_host",
+            "check_link_mode",
+            "link_time",
+            "disc_auto_switch",
+            "default_route",
+            "mru",
+            "mtu",
+            "id",
+            "modified_time",
+            "comment",
+            "name",
+            "bandif",
+            "pppoe_ac",
+            "bandeth",
+            "pppoe_service",
+            "bandmode",
+            "internet",
+            "mac",
+            "speed",
+            "duplex",
+            "upload",
+            "download",
+            "qos_upload",
+            "qos_download",
+            "vendorclass",
+            "clientid",
+            "hostname",
+            "opt_type12",
+            "opt_type60"
+          ],
+          "total": "number: 2"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "opt_type61": 0,
+              "wifi_wisp": 1,
+              "wifi_bssid": "",
+              "wifi_ssid": "",
+              "wifi_psk": "",
+              "ip_mask": "",
+              "gateway": "",
+              "username": "pppoe_account",
+              "policy": 1,
+              "passwd": "******",
+              "timing_rst_switch": 1,
+              "timing_rst_week": "15",
+              "timing_rst_time": "06:30",
+              "cycle_rst_time": 0,
+              "lte_antenna_switch": 0,
+              "bandlist_5g": "1,3,5,8,28,41,77,78,79",
+              "sim_switch": 0,
+              "pppoe_ass_switch": 0,
+              "ass_multi_total": 2,
+              "ass_disc_rst_switch": 1,
+              "ass_rst_check_week": "1234567",
+              "ass_rst_check_time": "05:00-05:30",
+              "ass_rst_check_interval": 1,
+              "ass_rst_disc_num": 1,
+              "ass_rst_disc_norestart": 0,
+              "ass_check_errip_switch": 1,
+              "ass_check_errip_list": "10,172,192.168",
+              "pppoe_check_errip_switch": 0,
+              "pppoe_check_errip_list": "10,172,192.168",
+              "pppoe_status": 0,
+              "dhcp_status": 0,
+              "lte_pincode": "",
+              "pppoe_ip_addr": "",
+              "pppoe_netmask": "",
+              "pppoe_gateway": "",
+              "pppoe_updatetime": 0,
+              "pppoe_dns1": "",
+              "pppoe_dns2": "",
+              "pppoe_macremote": "",
+              "dhcp_ip_addr": "",
+              "dhcp_netmask": "",
+              "dhcp_gateway": "",
+              "dhcp_updatetime": 0,
+              "dhcp_dns1": "",
+              "dhcp_dns2": "",
+              "dhcp_lease": 0,
+              "lte_dialnum": "*99#",
+              "lte_apn": "3gnet",
+              "lte_mode": "auto",
+              "lte_service": "umts_gprs",
+              "linkmode": 0,
+              "enable_ipv6": 0,
+              "qos_switch": 1,
+              "check_link_host": "www.baidu.com",
+              "check_link_mode": 3,
+              "link_time": "00:00-23:59",
+              "disc_auto_switch": 0,
+              "default_route": 0,
+              "mru": 1480,
+              "mtu": 1480,
+              "id": 1,
+              "modified_time": 1775145599,
+              "comment": "",
+              "name": "wan1",
+              "bandif": "00:11:22:33:44:57",
+              "pppoe_ac": "",
+              "bandeth": "eth0",
+              "pppoe_service": "",
+              "bandmode": 0,
+              "internet": 3,
+              "mac": "",
+              "speed": 0,
+              "duplex": 0,
+              "upload": 0,
+              "download": 0,
+              "qos_upload": 6250,
+              "qos_download": 125000,
+              "vendorclass": "",
+              "clientid": "",
+              "hostname": "",
+              "opt_type12": 0,
+              "opt_type60": 0
+            },
+            {
+              "opt_type61": 0,
+              "wifi_wisp": 1,
+              "wifi_bssid": "",
+              "wifi_ssid": "",
+              "wifi_psk": "",
+              "ip_mask": "",
+              "gateway": "",
+              "username": "",
+              "policy": 1,
+              "passwd": "",
+              "timing_rst_switch": 0,
+              "timing_rst_week": "1234567",
+              "timing_rst_time": "12:00",
+              "cycle_rst_time": 0,
+              "lte_antenna_switch": 0,
+              "bandlist_5g": "1,3,5,8,28,41,77,78,79",
+              "sim_switch": 0,
+              "pppoe_ass_switch": 0,
+              "ass_multi_total": 10,
+              "ass_disc_rst_switch": 0,
+              "ass_rst_check_week": "1234567",
+              "ass_rst_check_time": "00:00-08:00",
+              "ass_rst_check_interval": 10,
+              "ass_rst_disc_num": 5,
+              "ass_rst_disc_norestart": 0,
+              "ass_check_errip_switch": 0,
+              "ass_check_errip_list": "10,172,192.168",
+              "pppoe_check_errip_switch": 0,
+              "pppoe_check_errip_list": "10,172,192.168",
+              "pppoe_status": 0,
+              "dhcp_status": 2,
+              "lte_pincode": "",
+              "pppoe_ip_addr": "",
+              "pppoe_netmask": "",
+              "pppoe_gateway": "",
+              "pppoe_updatetime": 0,
+              "pppoe_dns1": "",
+              "pppoe_dns2": "",
+              "pppoe_macremote": "",
+              "dhcp_ip_addr": "192.168.2.2",
+              "dhcp_netmask": "255.255.255.0",
+              "dhcp_gateway": "192.168.2.1",
+              "dhcp_updatetime": 1780278047,
+              "dhcp_dns1": "192.168.2.1",
+              "dhcp_dns2": "",
+              "dhcp_lease": 259200,
+              "lte_dialnum": "*99#",
+              "lte_apn": "3gnet",
+              "lte_mode": "auto",
+              "lte_service": "umts_gprs",
+              "linkmode": 0,
+              "enable_ipv6": 0,
+              "qos_switch": 0,
+              "check_link_host": "www.baidu.com",
+              "check_link_mode": 3,
+              "link_time": "00:00-23:59",
+              "disc_auto_switch": 0,
+              "default_route": 0,
+              "mru": 1480,
+              "mtu": 1480,
+              "id": 2,
+              "modified_time": 1775146050,
+              "comment": "",
+              "name": "wan2",
+              "bandif": "00:11:22:33:44:59",
+              "pppoe_ac": "",
+              "bandeth": "eth2",
+              "pppoe_service": "",
+              "bandmode": 0,
+              "internet": 1,
+              "mac": "",
+              "speed": 0,
+              "duplex": 0,
+              "upload": 0,
+              "download": 0,
+              "qos_upload": 0,
+              "qos_download": 0,
+              "vendorclass": "",
+              "clientid": "",
+              "hostname": "",
+              "opt_type12": 0,
+              "opt_type60": 0
+            }
+          ],
+          "total": 2
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "wan_set",
+      "category": "网络",
+      "desc": "WAN 口高级设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "lan",
+      "category": "网络",
+      "desc": "LAN 口配置",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "lan",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[2]",
+          "data[0]_fields": [
+            "mac",
+            "speed",
+            "duplex",
+            "lan_visit",
+            "linkmode",
+            "policy",
+            "id",
+            "comment",
+            "name",
+            "bandif",
+            "bandeth",
+            "ip_mask",
+            "bandflag",
+            "bandmode"
+          ],
+          "total": "number: 2"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "mac": "",
+              "speed": 0,
+              "duplex": 0,
+              "lan_visit": 1,
+              "linkmode": 4,
+              "policy": 0,
+              "id": 1,
+              "comment": "",
+              "name": "lan1",
+              "bandif": "00:11:22:33:44:58",
+              "bandeth": "eth1",
+              "ip_mask": "10.10.10.1/255.255.255.0",
+              "bandflag": "0",
+              "bandmode": 0
+            },
+            {
+              "mac": "",
+              "speed": 0,
+              "duplex": 0,
+              "lan_visit": 1,
+              "linkmode": 4,
+              "policy": 0,
+              "id": 2,
+              "comment": "server",
+              "name": "lan2",
+              "bandif": "00:11:22:33:44:5a",
+              "bandeth": "eth3",
+              "ip_mask": "10.0.0.1/255.255.255.0",
+              "bandflag": "0",
+              "bandmode": 0
+            }
+          ],
+          "total": 2
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "dhcp",
+      "category": "网络",
+      "desc": "DHCP 服务端配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "dhcp_lease",
+      "category": "网络",
+      "desc": "DHCP 租约列表",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "dhcp_lease",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[19]",
+          "data[0]_fields": [
+            "ip_addr_int",
+            "ip_addr",
+            "mac",
+            "start_time",
+            "end_time",
+            "timeout",
+            "comment",
+            "status",
+            "hostname",
+            "id",
+            "interface"
+          ],
+          "total": "number: 19"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "ip_addr_int": 168430180,
+              "ip_addr": "10.10.10.100",
+              "mac": "00:11:22:33:44:55",
+              "start_time": 1780806550,
+              "end_time": 1780813750,
+              "timeout": 5753,
+              "comment": "",
+              "status": 0,
+              "hostname": "",
+              "id": 1,
+              "interface": "lan1"
+            },
+            {
+              "ip_addr_int": 168430178,
+              "ip_addr": "10.10.10.98",
+              "mac": "00:11:22:33:44:56",
+              "start_time": 1780806670,
+              "end_time": 1780813870,
+              "timeout": 5873,
+              "comment": "Router-LivingRoom",
+              "status": 1,
+              "hostname": "Router-Device",
+              "id": 2,
+              "interface": "lan1"
+            },
+            "... 共 19 条"
+          ],
+          "total": 19
+        }
+      },
+      "actions": {
+        "show": true,
+        "add": true,
+        "edit": true,
+        "del": true
+      },
+      "write_test": {
+        "success": true,
+        "add": true,
+        "edit": true,
+        "del": true,
+        "added_id": 18,
+        "error": null,
+        "add_response": {
+          "RowId": 18,
+          "ErrMsg": "Success"
+        }
+      }
+    },
+    {
+      "func_name": "dhcp_set",
+      "category": "网络",
+      "desc": "DHCP 高级设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "dhcp_dynamic",
+      "category": "网络",
+      "desc": "DHCP 静态分配",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "dns",
+      "category": "网络",
+      "desc": "DNS 设置（代理/DOH）",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "dns_set",
+      "category": "网络",
+      "desc": "DNS 高级设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "static_route",
+      "category": "网络",
+      "desc": "静态路由配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "dnat",
+      "category": "网络",
+      "desc": "端口映射（DNAT）",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "dnat",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[100]",
+          "data[0]_fields": [
+            "interface",
+            "src_addr",
+            "lan_addr",
+            "protocol",
+            "wan_port",
+            "lan_port",
+            "lan_addr_int",
+            "id",
+            "enabled",
+            "comment"
+          ],
+          "total": "number: 103"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "interface": "adsl1",
+              "src_addr": "",
+              "lan_addr": "10.10.10.1",
+              "protocol": "tcp",
+              "wan_port": "50001",
+              "lan_port": "80",
+              "lan_addr_int": 168430081,
+              "id": 1,
+              "enabled": "yes",
+              "comment": "软路由外网端口"
+            },
+            {
+              "interface": "adsl1",
+              "src_addr": "",
+              "lan_addr": "10.0.0.5",
+              "protocol": "tcp+udp",
+              "wan_port": "53005",
+              "lan_port": "3389",
+              "lan_addr_int": 167772165,
+              "id": 2,
+              "enabled": "yes",
+              "comment": ""
+            },
+            "... 共 100 条"
+          ],
+          "total": 103
+        }
+      },
+      "actions": {
+        "show": true,
+        "add": true,
+        "edit": true,
+        "del": true
+      },
+      "write_test": {
+        "success": true,
+        "add": true,
+        "edit": true,
+        "del": true,
+        "added_id": 105,
+        "error": null,
+        "add_response": {
+          "RowId": 105,
+          "ErrMsg": "Success"
+        }
+      }
+    },
+    {
+      "func_name": "snat",
+      "category": "网络",
+      "desc": "NAT 规则（SNAT）",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "nat",
+      "category": "网络",
+      "desc": "NAT 规则",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "arp",
+      "category": "网络",
+      "desc": "ARP 绑定",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "arp",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[31]",
+          "data[0]_fields": [
+            "ip_addr_int",
+            "ip_addr",
+            "id",
+            "mac",
+            "interface",
+            "bind_type",
+            "bind_state",
+            "comment"
+          ],
+          "total": "number: 31"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "ip_addr_int": 167772165,
+              "ip_addr": "10.0.0.5",
+              "id": 1,
+              "mac": "00:11:22:33:44:5c",
+              "interface": "lan2",
+              "bind_type": "1",
+              "bind_state": "1",
+              "comment": "VM-01"
+            },
+            {
+              "ip_addr_int": 167772166,
+              "ip_addr": "10.0.0.6",
+              "id": 2,
+              "mac": "00:11:22:33:44:5d",
+              "interface": "lan2",
+              "bind_type": "1",
+              "bind_state": "1",
+              "comment": "VM-03"
+            },
+            "... 共 31 条"
+          ],
+          "total": 31
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": {
+        "success": false,
+        "add": false,
+        "edit": false,
+        "del": false,
+        "added_id": null,
+        "error": "add 失败: {\"Result\":30001,\"ErrMsg\":\"(ip_addr)已有相同内容存在\",\"ErrKeyUnique\":\"ip_addr\",\"RowId\":0}"
+      }
+    },
+    {
+      "func_name": "dhcp_static",
+      "category": "网络",
+      "desc": "DHCP 静态绑定（MAC/IP 绑定）",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "dhcp_static",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[19]",
+          "data[0]_fields": [
+            "interface",
+            "hostname",
+            "ip_addr_int",
+            "ip_addr",
+            "mac",
+            "start_time",
+            "end_time",
+            "timeout",
+            "comment",
+            "status",
+            "id"
+          ],
+          "total": "number: 19"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "interface": "lan1",
+              "hostname": "",
+              "ip_addr_int": 168430180,
+              "ip_addr": "10.10.10.100",
+              "mac": "00:11:22:33:44:55",
+              "start_time": 1780806550,
+              "end_time": 1780813750,
+              "timeout": 5751,
+              "comment": "",
+              "status": 0,
+              "id": 1
+            },
+            {
+              "interface": "lan1",
+              "hostname": "Router-Device",
+              "ip_addr_int": 168430178,
+              "ip_addr": "10.10.10.98",
+              "mac": "00:11:22:33:44:56",
+              "start_time": 1780806670,
+              "end_time": 1780813870,
+              "timeout": 5871,
+              "comment": "Router-LivingRoom",
+              "status": 1,
+              "id": 2
+            },
+            "... 共 19 条"
+          ],
+          "total": 19
+        }
+      },
+      "actions": {
+        "show": true,
+        "add": true,
+        "del": true
+      },
+      "write_test": {
+        "success": true,
+        "add": true,
+        "edit": false,
+        "del": true,
+        "added_id": 18,
+        "error": null,
+        "add_response": {
+          "RowId": 18,
+          "ErrMsg": "Success"
+        }
+      }
+    },
+    {
+      "func_name": "monitor_lanip",
+      "category": "网络",
+      "desc": "LAN 口在线设备列表",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "monitor_lanip",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[23]",
+          "data[0]_fields": [
+            "link_addr",
+            "bssid",
+            "uprate",
+            "downrate",
+            "timestamp",
+            "client_model",
+            "client_typeid",
+            "dtalk_name",
+            "id",
+            "signal",
+            "auth_type",
+            "upload",
+            "ssid",
+            "apname",
+            "webid",
+            "reject",
+            "apmac",
+            "username",
+            "ppptype",
+            "mac",
+            "total_up",
+            "frequencies",
+            "comment",
+            "client_type",
+            "ip_addr_int",
+            "connect_num",
+            "ip_addr",
+            "uptime",
+            "client_device",
+            "total_down",
+            "ac_gid",
+            "download",
+            "hostname"
+          ],
+          "total": "number: 23"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "link_addr": "",
+              "bssid": "",
+              "uprate": "",
+              "downrate": "",
+              "timestamp": 1780781525,
+              "client_model": "Camera-01",
+              "client_typeid": 109020009,
+              "dtalk_name": "",
+              "id": 1,
+              "signal": "",
+              "auth_type": 0,
+              "upload": 0,
+              "ssid": "",
+              "apname": "",
+              "webid": 0,
+              "reject": 0,
+              "apmac": "",
+              "username": "",
+              "ppptype": "",
+              "mac": "00:11:22:33:44:5b",
+              "total_up": 0,
+              "frequencies": "",
+              "comment": "",
+              "client_type": "Unknown",
+              "ip_addr_int": 168430115,
+              "connect_num": 1,
+              "ip_addr": "10.10.10.35",
+              "uptime": "2026-06-07 05:32:05",
+              "client_device": "Camera",
+              "total_down": 0,
+              "ac_gid": 0,
+              "download": 0,
+              "hostname": ""
+            },
+            {
+              "link_addr": "",
+              "bssid": "",
+              "uprate": "",
+              "downrate": "",
+              "timestamp": 1780785156,
+              "client_model": "",
+              "client_typeid": 0,
+              "dtalk_name": "",
+              "id": 2,
+              "signal": "",
+              "auth_type": 0,
+              "upload": 0,
+              "ssid": "",
+              "apname": "",
+              "webid": 0,
+              "reject": 0,
+              "apmac": "",
+              "username": "",
+              "ppptype": "",
+              "mac": "00:11:22:33:44:5e",
+              "total_up": 497846,
+              "frequencies": "",
+              "comment": "VM-02",
+              "client_type": "Unknown",
+              "ip_addr_int": 167772168,
+              "connect_num": 2,
+              "ip_addr": "10.0.0.8",
+              "uptime": "2026-06-07 06:32:36",
+              "client_device": "Unknown",
+              "total_down": 655728,
+              "ac_gid": 0,
+              "download": 0,
+              "hostname": "server-01"
+            },
+            "... 共 23 条"
+          ],
+          "total": 23
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "multi_wan",
+      "category": "网络",
+      "desc": "多 WAN 策略配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "load_balance",
+      "category": "网络",
+      "desc": "负载均衡设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "mac_vlan",
+      "category": "网络",
+      "desc": "MAC VLAN 配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "vlan",
+      "category": "网络",
+      "desc": "VLAN 配置",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "vlan",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[0]",
+          "total": "number: 0"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": "[] (空)",
+          "total": 0
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "bond",
+      "category": "网络",
+      "desc": "链路聚合（Bond）",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "switch",
+      "category": "网络",
+      "desc": "交换机配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "ip_binding",
+      "category": "网络",
+      "desc": "IP/MAC 绑定",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "mac_access",
+      "category": "网络",
+      "desc": "MAC 访问控制",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "simple_qos",
+      "category": "流控",
+      "desc": "简单限速（IP 限速）",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "simple_qos",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[0]",
+          "total": "number: 0"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": "[] (空)",
+          "total": 0
+        }
+      },
+      "actions": {
+        "show": true,
+        "add": true,
+        "del": true
+      },
+      "write_test": {
+        "success": true,
+        "add": true,
+        "edit": false,
+        "del": true,
+        "added_id": 1,
+        "error": null,
+        "add_response": {
+          "RowId": 1,
+          "ErrMsg": "Success"
+        }
+      }
+    },
+    {
+      "func_name": "smart_qos",
+      "category": "流控",
+      "desc": "智能流控",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "bandwidth",
+      "category": "流控",
+      "desc": "带宽管理",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "bandwidth_set",
+      "category": "流控",
+      "desc": "带宽管理设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "ip_limit",
+      "category": "流控",
+      "desc": "连接数限制",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "flow_control",
+      "category": "流控",
+      "desc": "流量控制",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "protocol_ctrl",
+      "category": "流控",
+      "desc": "协议控制",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "acl",
+      "category": "安全",
+      "desc": "ACL 访问控制规则",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "acl",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[8]",
+          "data[0]_fields": [
+            "src_area_code",
+            "dst_type",
+            "dst_area_code",
+            "dst_addr",
+            "src6_addr",
+            "dst6_addr",
+            "src6_mode",
+            "dst6_mode",
+            "src6_suffix",
+            "dst6_suffix",
+            "src6_mac",
+            "dst6_mac",
+            "protocol",
+            "src_port",
+            "dst_port",
+            "week",
+            "id",
+            "enabled",
+            "ip_type",
+            "comment",
+            "action",
+            "dir",
+            "ctdir",
+            "iinterface",
+            "ointerface",
+            "src_addr",
+            "time",
+            "src_type"
+          ],
+          "total": "number: 8"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "src_area_code": "",
+              "dst_type": 0,
+              "dst_area_code": "",
+              "dst_addr": "10.0.0.1,10.10.10.1",
+              "src6_addr": "",
+              "dst6_addr": "",
+              "src6_mode": 0,
+              "dst6_mode": 0,
+              "src6_suffix": "",
+              "dst6_suffix": "",
+              "src6_mac": "",
+              "dst6_mac": "",
+              "protocol": "tcp",
+              "src_port": "",
+              "dst_port": "",
+              "week": "1234567",
+              "id": 1,
+              "enabled": "yes",
+              "ip_type": "4",
+              "comment": "",
+              "action": "drop",
+              "dir": "input",
+              "ctdir": 0,
+              "iinterface": "any",
+              "ointerface": "any",
+              "src_addr": "10.0.0.6-10.0.0.99",
+              "time": "00:00-23:59",
+              "src_type": 0
+            },
+            {
+              "src_area_code": "",
+              "dst_type": 0,
+              "dst_area_code": "",
+              "dst_addr": "10.0.0.0/24",
+              "src6_addr": "",
+              "dst6_addr": "",
+              "src6_mode": 0,
+              "dst6_mode": 0,
+              "src6_suffix": "",
+              "dst6_suffix": "",
+              "src6_mac": "",
+              "dst6_mac": "",
+              "protocol": "any",
+              "src_port": "",
+              "dst_port": "",
+              "week": "1234567",
+              "id": 2,
+              "enabled": "yes",
+              "ip_type": "4",
+              "comment": "",
+              "action": "drop",
+              "dir": "forward",
+              "ctdir": 0,
+              "iinterface": "any",
+              "ointerface": "any",
+              "src_addr": "10.10.10.2-10.10.10.255",
+              "time": "00:00-23:59",
+              "src_type": 0
+            },
+            "... 共 8 条"
+          ],
+          "total": 8
+        }
+      },
+      "actions": {
+        "show": true,
+        "add": true,
+        "edit": true,
+        "del": true
+      },
+      "write_test": {
+        "success": true,
+        "add": true,
+        "edit": true,
+        "del": true,
+        "added_id": 9,
+        "error": null,
+        "add_response": {
+          "RowId": 9,
+          "ErrMsg": "Success"
+        }
+      }
+    },
+    {
+      "func_name": "mac_filter",
+      "category": "安全",
+      "desc": "MAC 地址过滤",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "url_filter",
+      "category": "安全",
+      "desc": "URL 过滤",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "url_redirect",
+      "category": "安全",
+      "desc": "URL 重定向",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "url_redirect",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[0]",
+          "total": "number: 0"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": "[] (空)",
+          "total": 0
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "attack_defend",
+      "category": "安全",
+      "desc": "攻击防御配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "firewall",
+      "category": "安全",
+      "desc": "防火墙规则",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "ip_filter",
+      "category": "安全",
+      "desc": "IP 过滤",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "behavior_ctrl",
+      "category": "安全",
+      "desc": "行为管理",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "openvpn",
+      "category": "VPN",
+      "desc": "OpenVPN 服务端",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "openvpn_client",
+      "category": "VPN",
+      "desc": "OpenVPN 客户端",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "l2tp",
+      "category": "VPN",
+      "desc": "L2TP 服务端",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "l2tp_client",
+      "category": "VPN",
+      "desc": "L2TP 客户端",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "l2tp_client",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[0]",
+          "total": "number: 0"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": "[] (空)",
+          "total": 0
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "pptp",
+      "category": "VPN",
+      "desc": "PPTP 服务端",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "pptp_client",
+      "category": "VPN",
+      "desc": "PPTP 客户端",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "pptp_client",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[0]",
+          "total": "number: 0"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": "[] (空)",
+          "total": 0
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "ipsec",
+      "category": "VPN",
+      "desc": "IPSec VPN",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "wireguard",
+      "category": "VPN",
+      "desc": "WireGuard VPN",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "vpn",
+      "category": "VPN",
+      "desc": "VPN 综合设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "pppoe_server",
+      "category": "认证",
+      "desc": "PPPoE 服务端",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "pppoe_server",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[1]",
+          "data[0]_fields": [
+            "id",
+            "enabled",
+            "server_name",
+            "force_verify_name",
+            "server_ip",
+            "dns1",
+            "dns2",
+            "authmode",
+            "nas_identifier",
+            "nas_ip_address",
+            "radius_ip",
+            "secret",
+            "authport",
+            "accountport",
+            "comment",
+            "addr_pool",
+            "interface",
+            "rate_limit_lan",
+            "drop_client",
+            "force_pppoe",
+            "enhance_check",
+            "share_deny",
+            "bind_vlan",
+            "verify_vlan",
+            "bind_iface",
+            "mtu",
+            "mru",
+            "lcp_echo_interval",
+            "lcp_echo_failure",
+            "maxconnect",
+            "restart_timer",
+            "restart_week",
+            "restart_time"
+          ]
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "id": 1,
+              "enabled": "no",
+              "server_name": "iKuai",
+              "force_verify_name": 0,
+              "server_ip": "10.1.1.1",
+              "dns1": "223.5.5.5",
+              "dns2": "114.114.114.114",
+              "authmode": 0,
+              "nas_identifier": "iKuai",
+              "nas_ip_address": "",
+              "radius_ip": "127.0.0.1",
+              "secret": "123",
+              "authport": 1812,
+              "accountport": 1813,
+              "comment": "",
+              "addr_pool": "10.1.1.2-10.1.1.254",
+              "interface": "lan1",
+              "rate_limit_lan": 1,
+              "drop_client": 1,
+              "force_pppoe": 0,
+              "enhance_check": 1,
+              "share_deny": 0,
+              "bind_vlan": 0,
+              "verify_vlan": 1,
+              "bind_iface": 0,
+              "mtu": 1480,
+              "mru": 1480,
+              "lcp_echo_interval": 10,
+              "lcp_echo_failure": 3,
+              "maxconnect": 0,
+              "restart_timer": 0,
+              "restart_week": 1234567,
+              "restart_time": "06:00"
+            }
+          ]
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "radius",
+      "category": "认证",
+      "desc": "RADIUS 认证",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "web_auth",
+      "category": "认证",
+      "desc": "WEB 认证配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "web_auth_set",
+      "category": "认证",
+      "desc": "WEB 认证高级设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "ddns",
+      "category": "应用",
+      "desc": "动态域名解析 DDNS",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "ddns",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[4]",
+          "data[0]_fields": [
+            "cf_token",
+            "account",
+            "line",
+            "interface",
+            "result",
+            "ipaddress",
+            "domain",
+            "id",
+            "enabled",
+            "mode",
+            "location",
+            "mac",
+            "duid",
+            "server",
+            "top_domain",
+            "username",
+            "passwd",
+            "type"
+          ],
+          "total": "number: 4"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "cf_token": 0,
+              "account": "example_user",
+              "line": "",
+              "interface": "auto",
+              "result": "成功",
+              "ipaddress": "240e:xxxx::xxx",
+              "domain": "example.ikuai.com",
+              "id": 1,
+              "enabled": "yes",
+              "mode": 2,
+              "location": 0,
+              "mac": "",
+              "duid": "000100012f868652100000000007",
+              "server": "huaweicloud.com",
+              "top_domain": "example.ikuai.com",
+              "username": "ddns_user",
+              "passwd": "******",
+              "type": "AAAA"
+            },
+            {
+              "cf_token": 0,
+              "account": "example_user",
+              "line": "",
+              "interface": "adsl1",
+              "result": "成功",
+              "ipaddress": "x.x.x.x",
+              "domain": "example.ikuai.com",
+              "id": 2,
+              "enabled": "yes",
+              "mode": 0,
+              "location": 0,
+              "mac": "",
+              "duid": "",
+              "server": "huaweicloud.com",
+              "top_domain": "example.ikuai.com",
+              "username": "ddns_user",
+              "passwd": "******",
+              "type": "A"
+            },
+            "... 共 4 条"
+          ],
+          "total": 4
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "upnp",
+      "category": "应用",
+      "desc": "UPnP 设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "snmp",
+      "category": "应用",
+      "desc": "SNMP 设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "wifi",
+      "category": "应用",
+      "desc": "WiFi 设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "wifi_client",
+      "category": "应用",
+      "desc": "WiFi 客户端列表",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "sms",
+      "category": "应用",
+      "desc": "短信通知配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "alarm",
+      "category": "应用",
+      "desc": "告警设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "cloud",
+      "category": "应用",
+      "desc": "爱快云绑定",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "ipv6",
+      "category": "应用",
+      "desc": "IPv6 设置",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "ipv6",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[2]",
+          "data[0]_fields": [
+            "ipv6_gateway",
+            "preferred_lft",
+            "dhcp6_dns1",
+            "dhcp6_dns2",
+            "id",
+            "enabled",
+            "interface",
+            "internet",
+            "prefix",
+            "prefix_hint",
+            "force_prefix",
+            "force_gen_duid",
+            "link_addr",
+            "dhcp6_ip_gateway",
+            "dhcp6_prefix1",
+            "valid_lft",
+            "ipv6_addr",
+            "dhcp6_ip_addr"
+          ],
+          "total": "number: 2"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "ipv6_gateway": "",
+              "preferred_lft": "150416",
+              "dhcp6_dns1": "240e:42:c000::1",
+              "dhcp6_dns2": "240e:42:c000::2",
+              "id": 1,
+              "enabled": "yes",
+              "interface": "adsl1",
+              "internet": "dhcp",
+              "prefix": "auto",
+              "prefix_hint": "",
+              "force_prefix": 0,
+              "force_gen_duid": 1,
+              "link_addr": "fe80::518:10a7:5349:280c",
+              "dhcp6_ip_gateway": "fe80::72c7:f2ff:fe70:1092",
+              "dhcp6_prefix1": "240e:314:e318:7b00::/56",
+              "valid_lft": "236816",
+              "ipv6_addr": "",
+              "dhcp6_ip_addr": "240e:315:e301:2747:8dfe:672d:47a7:1016/64"
+            },
+            {
+              "preferred_lft": "",
+              "dhcp6_dns1": "",
+              "dhcp6_dns2": "",
+              "id": 2,
+              "enabled": "no",
+              "interface": "wan2",
+              "internet": "dhcp",
+              "prefix": "auto",
+              "prefix_hint": "",
+              "force_prefix": 0,
+              "force_gen_duid": 1,
+              "link_addr": "fe80::62be:b4ff:fe0b:358e",
+              "dhcp6_ip_gateway": "",
+              "dhcp6_prefix1": "",
+              "valid_lft": "",
+              "dhcp6_ip_addr": ""
+            }
+          ],
+          "total": 2
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "proxy",
+      "category": "应用",
+      "desc": "代理设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "docker",
+      "category": "应用",
+      "desc": "Docker 管理",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    }
+  ]
+};
+
+// Will be loaded from embedded JSON
+let allModules = [];
+let categories = {};
+let filteredModules = [];
+let currentCategory = 'all';
+
+// ============================================
+// LOAD DATA
+// ============================================
+function loadData() {
+  allModules = API_DATA.modules || [];
+  window.__meta = API_DATA.meta;
+  window.__login = API_DATA.login_info;
+  init();
+}
+
+// ============================================
+// CATEGORIES
+// ============================================
+function buildCategories() {
+  categories = {};
+  for (const mod of allModules) {
+    const cat = mod.category || '其他';
+    if (!categories[cat]) categories[cat] = [];
+    categories[cat].push(mod);
+  }
+  // Sort
+  const order = ['系统','网络','流控','安全','VPN','认证','应用'];
+  const sorted = {};
+  for (const key of order) {
+    if (categories[key]) { sorted[key] = categories[key]; }
+  }
+  for (const key of Object.keys(categories).sort()) {
+    if (!sorted[key]) sorted[key] = categories[key];
+  }
+  categories = sorted;
+}
+
+// ============================================
+// RENDER SIDEBAR
+// ============================================
+function renderSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  let html = '';
+  // "All" item
+  const total = allModules.length;
+  const supported = allModules.filter(m => m.supported).length;
+  html += `<div class="sidebar-section">`;
+  html += `<div class="sidebar-item ${currentCategory === 'all' ? 'active' : ''}" data-category="all" onclick="filterByCategory('all')">
+    <span class="dot on"></span> 全部接口 <span class="count">${supported}/${total}</span>
+  </div>`;
+  html += `</div>`;
+
+  for (const [cat, mods] of Object.entries(categories)) {
+    const catSupported = mods.filter(m => m.supported).length;
+    html += `<div class="sidebar-section">`;
+    html += `<div class="sidebar-section-title">${cat}</div>`;
+    for (const mod of mods) {
+      const isActive = currentCategory === mod.func_name;
+      html += `<div class="sidebar-item ${isActive ? 'active' : ''}" data-category="${mod.func_name}" onclick="filterByCategory('${mod.func_name}')">
+        <span class="dot ${mod.supported ? 'on' : 'off'}"></span>
+        ${mod.func_name}
+      </div>`;
+    }
+    html += `</div>`;
+  }
+  nav.innerHTML = html;
+}
+
+// ============================================
+// FILTER
+// ============================================
+function filterByCategory(category) {
+  currentCategory = category;
+  document.querySelectorAll('.sidebar-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.category === category);
+  });
+  renderCards();
+  // Update title
+  if (category === 'all') {
+    document.getElementById('pageTitle').textContent = '所有 API';
+  } else {
+    document.getElementById('pageTitle').textContent = category;
+  }
+  // Scroll to top
+  document.querySelector('.content').scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterBySearch(query) {
+  const q = query.toLowerCase().trim();
+  filteredModules = allModules.filter(m => {
+    if (!q) return true;
+    return m.func_name.toLowerCase().includes(q) ||
+           (m.desc || '').toLowerCase().includes(q) ||
+           (m.category || '').toLowerCase().includes(q) ||
+           JSON.stringify(m).toLowerCase().includes(q);
+  });
+  renderCards(filteredModules);
+}
+
+// ============================================
+// HIGHLIGHT JSON
+// ============================================
+function highlightJSON(obj) {
+  const json = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
+  return json.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/("(?:[^"\\]|\\.)*")\s*:/g, '<span class="jk">$1</span>:')
+    .replace(/:s*("(?:[^"\\]|\\.)*")/g, ': <span class="js">$1</span>')
+    .replace(/:s*(\d+\.?\d*)/g, ': <span class="jn">$1</span>')
+    .replace(/:s*(true|false)/g, ': <span class="jb">$1</span>')
+    .replace(/:s*(null)/g, ': <span class="jc">$1</span>');
+}
+
+// ============================================
+// RENDER CARDS
+// ============================================
+function renderCards(modules) {
+  const container = document.getElementById('content');
+  const list = modules || (currentCategory === 'all' ? allModules : 
+    (categories[currentCategory] || allModules.filter(m => m.func_name === currentCategory)));
+
+  if (!list || list.length === 0) {
+    container.innerHTML = `<div class="content-empty"><div class="big-icon">&#128270;</div><h3>未找到匹配的 API</h3><p>试试其他搜索词</p></div>`;
+    updateStats(0);
+    return;
+  }
+
+  let html = '';
+  for (const mod of list) {
+    const showTag = mod.actions?.show ? 'show' : null;
+    const addTag = mod.actions?.add ? 'add' : null;
+    const editTag = mod.actions?.edit ? 'edit' : null;
+    const delTag = mod.actions?.del ? 'del' : null;
+    const setTag = mod.actions?.set ? 'set' : null;
+    const badges = [showTag, addTag, editTag, delTag, setTag].filter(Boolean);
+
+    html += `<div class="module-card open">`;
+    html += `<div class="module-card-header" onclick="toggleCard(this)">
+      <div class="left">
+        <span class="status-dot ${mod.supported ? 'supported' : 'unsupported'}"></span>
+        <div>
+          <div class="func-name">${mod.func_name}</div>
+          <div class="func-desc">${mod.desc || ''}</div>
+        </div>
+      </div>
+      <div class="badge-group">
+        ${badges.map(b => `<span class="badge badge-${b}">${b}</span>`).join('')}
+      </div>
+      <span class="module-card-toggle">&#9660;</span>
+    </div>`;
+
+    html += `<div class="module-card-body">`;
+    html += `<div class="module-card-body-inner">`;
+
+    if (!mod.supported) {
+      html += `<div class="unsupported-msg">该接口不可用或当前账号无权限</div>`;
+    } else {
+      // Request Info
+      html += `<div class="body-section">
+        <h4>&#128197; 请求信息</h4>
+        <div class="request-info">
+          <span class="method">${mod.request?.method || 'POST'}</span>
+          <span class="url">${mod.request?.url || '/Action/call'}</span>
+          <span style="color:var(--text-muted);font-size:0.75rem">Content-Type: ${mod.request?.contentType || 'application/json'}</span>
+        </div>
+      </div>`;
+
+      // Request Example
+      html += `<div class="body-section">
+        <h4>&#128220; 请求示例</h4>
+        <div class="code-block">
+          <div class="code-block-header">
+            <span>JSON</span>
+            <button class="copy-btn" onclick="copyCode(this)">&#128203; 复制</button>
+          </div>
+          <pre>${highlightJSON(mod.param_example)}</pre>
+        </div>
+      </div>`;
+
+      // Response Structure
+      if (mod.response_structure) {
+        html += `<div class="body-section">
+          <h4>&#128202; 响应结构</h4>
+          <table class="params-table">
+            <thead><tr><th>字段</th><th>类型/说明</th></tr></thead>
+            <tbody>`;
+        for (const [key, val] of Object.entries(mod.response_structure)) {
+          html += `<tr><td class="cell-name">${key}</td><td class="cell-desc">${String(val).slice(0, 200)}</td></tr>`;
+        }
+        html += `</tbody></table></div>`;
+      }
+
+      // Response Example
+      if (mod.response_example) {
+        html += `<div class="body-section">
+          <h4>&#128200; 响应示例</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>JSON</span>
+              <button class="copy-btn" onclick="copyCode(this)">&#128203; 复制</button>
+            </div>
+            <pre>${highlightJSON(mod.response_example)}</pre>
+          </div>
+        </div>`;
+      }
+
+      // Write Test
+      if (mod.write_test) {
+        const ok = mod.write_test.success;
+        html += `<div class="write-test-result ${ok ? 'success' : 'fail'}">
+          <h5>${ok ? '&#9989; 写入测试通过' : '&#9888; 写入测试结果'}</h5>
+          <div>添加: ${mod.write_test.add ? '&#10003;' : '&#10007;'} | 编辑: ${mod.write_test.edit ? '&#10003;' : '&#10007;'} | 删除: ${mod.write_test.del ? '&#10003;' : '&#10007;'}</div>
+          ${mod.write_test.added_id != null ? `<div>创建 ID: ${mod.write_test.added_id}</div>` : ''}
+          ${mod.write_test.error ? `<div style="color:var(--error);margin-top:4px">${mod.write_test.error}</div>` : ''}
+        </div>`;
+      }
+    }
+
+    html += `</div></div></div>`;
+  }
+
+  container.innerHTML = html;
+  updateStats(list.length);
+}
+
+function updateStats(count) {
+  const supported = allModules.filter(m => m.supported).length;
+  document.getElementById('headerStats').innerHTML =
+    `<span>&#128202; 共 <strong>${allModules.length}</strong> 个模块</span>
+     <span>&#9989; 可用 <strong>${supported}</strong></span>
+     <span>&#128065; 当前 <strong>${count}</strong></span>`;
+}
+
+// ============================================
+// UTILITIES
+// ============================================
+function toggleCard(header) {
+  const card = header.closest('.module-card');
+  card.classList.toggle('open');
+}
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  const text = pre.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '&#9989; 已复制';
+    setTimeout(() => btn.textContent = orig, 1500);
+  });
+}
+
+// ============================================
+// THEME
+// ============================================
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+}
+
+// ============================================
+// SEARCH
+// ============================================
+function setupSearch() {
+  const input = document.getElementById('searchInput');
+  let timer;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (input.value.trim()) {
+        filterBySearch(input.value);
+      } else {
+        filterByCategory(currentCategory === 'all' ? 'all' : currentCategory);
+      }
+    }, 200);
+  });
+
+  // Keyboard shortcut
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+      e.preventDefault();
+      input.focus();
+    }
+    if (e.key === 'Escape' && document.activeElement === input) {
+      input.blur();
+    }
+  });
+}
+
+// ============================================
+// MOBILE
+// ============================================
+function setupMobile() {
+  const btn = document.getElementById('mobileMenuBtn');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  btn.addEventListener('click', () => sidebar.classList.toggle('open'));
+  overlay.addEventListener('click', () => sidebar.classList.remove('open'));
+}
+
+// ============================================
+// LOGIN INFO CARD
+// ============================================
+function renderLoginInfo() {
+  const info = window.__login;
+  if (!info) return;
+  const loginCard = document.createElement('div');
+  loginCard.className = 'module-card open';
+  loginCard.innerHTML = `
+    <div class="module-card-header" onclick="toggleCard(this)">
+      <div class="left">
+        <span class="status-dot supported"></span>
+        <div>
+          <div class="func-name" style="color:var(--success)">login — 登录接口</div>
+          <div class="func-desc">获取 Session Cookie，后续所有操作依赖此会话</div>
+        </div>
+      </div>
+      <span class="module-card-toggle">&#9660;</span>
+    </div>
+    <div class="module-card-body">
+      <div class="module-card-body-inner">
+        <div class="body-section">
+          <h4>&#128197; 请求信息</h4>
+          <div class="request-info">
+            <span class="method">${info.method || 'POST'}</span>
+            <span class="url">${info.url || '/Action/login'}</span>
+            <span style="color:var(--text-muted);font-size:0.75rem">Content-Type: ${info.content_type || 'application/json'}</span>
+          </div>
+        </div>
+        <div class="body-section">
+          <h4>&#128220; 请求参数</h4>
+          <table class="params-table">
+            <thead><tr><th>参数名</th><th>类型</th><th>说明</th></tr></thead>
+            <tbody>
+              ${(info.params || []).map(p => `<tr>
+                <td class="cell-name">${p.name}</td>
+                <td class="cell-type">${p.type}</td>
+                <td class="cell-desc">${p.desc} ${p.example !== undefined ? `<span style="color:var(--text-muted)">(例: ${JSON.stringify(p.example).slice(0, 30)})</span>` : ''}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="body-section">
+          <h4>&#128200; 返回示例</h4>
+          <div class="code-block">
+            <div class="code-block-header"><span>JSON</span><button class="copy-btn" onclick="copyCode(this)">&#128203; 复制</button></div>
+            <pre>${highlightJSON(info.response_example)}</pre>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('content').prepend(loginCard);
+}
+
+// ============================================
+// INIT
+// ============================================
+async function init() {
+  buildCategories();
+  renderSidebar();
+  setupSearch();
+  setupMobile();
+
+  // Theme
+  const saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+  // Render
+  filterByCategory('all');
+  renderLoginInfo();
+
+  // Update sidebar search placeholder
+  document.querySelector('.sidebar-search input').placeholder = '搜索 ' + allModules.length + ' 个API...';
+}
+
+// Start
+document.addEventListener('DOMContentLoaded', loadData);
+</script>
+
+</body>
+</html>

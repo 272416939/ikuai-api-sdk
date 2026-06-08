@@ -1,0 +1,33 @@
+# 环境配置（含路由器凭据）
+.env
+.env.local
+.env.*.local
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# 日志
+*.log
+
+# 探测结果（包含本地网络信息，不建议提交）
+# 如需提交，请确保已脱敏
+# api-data.json
+
+# 测试临时文件
+temp/
+tmp/

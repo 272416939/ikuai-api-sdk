@@ -1,0 +1,2228 @@
+{
+  "meta": {
+    "router_url": "http://10.10.10.1",
+    "generated_at": "2026-06-07T04:53:24.292Z",
+    "total_modules": 78,
+    "supported_modules": 18,
+    "sdk_version": "1.0.0"
+  },
+  "login_info": {
+    "url": "/Action/login",
+    "method": "POST",
+    "content_type": "application/json",
+    "params": [
+      {
+        "name": "username",
+        "type": "string",
+        "desc": "登录用户名",
+        "example": "admin",
+        "location": "json_body"
+      },
+      {
+        "name": "passwd",
+        "type": "string",
+        "desc": "密码的 MD5 值",
+        "example": "e10adc3949ba59abbe56e057f20f883e",
+        "location": "json_body"
+      },
+      {
+        "name": "pass",
+        "type": "string",
+        "desc": "密码校验值（可用 MD5 或 base64(\"salt_11\"+密码)）",
+        "example": "e10adc3949ba59abbe56e057f20f883e",
+        "location": "json_body"
+      },
+      {
+        "name": "remember_password",
+        "type": "boolean",
+        "desc": "是否记住密码",
+        "example": true,
+        "location": "json_body"
+      }
+    ],
+    "login_methods": [
+      {
+        "name": "md5",
+        "desc": "pass 与 passwd 相同，均为密码的 MD5",
+        "example": "e10adc3949ba59abbe56e057f20f883e"
+      },
+      {
+        "name": "salt_11",
+        "desc": "pass 为 base64(\"salt_11\" + 密码)",
+        "example": "c2FsdF8xMWFiY2RlZmdoaWprbA=="
+      }
+    ],
+    "response_example": {
+      "Result": 10000,
+      "ErrMsg": "Success"
+    }
+  },
+  "modules": [
+    {
+      "func_name": "system",
+      "category": "系统",
+      "desc": "系统基本信息（版本、运行时间、硬件信息）",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "sysstat",
+      "category": "系统",
+      "desc": "系统实时状态（CPU、内存、连接数、流量）",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "syslog",
+      "category": "系统",
+      "desc": "系统日志",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "disk",
+      "category": "系统",
+      "desc": "磁盘信息",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "disk_log",
+      "category": "系统",
+      "desc": "磁盘日志配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "reboot",
+      "category": "系统",
+      "desc": "重启计划（仅查询）",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "sys_ctrl",
+      "category": "系统",
+      "desc": "系统控制设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "ifname",
+      "category": "系统",
+      "desc": "网络接口名称列表",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "interface",
+      "category": "系统",
+      "desc": "接口流量统计",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "system_opt",
+      "category": "系统",
+      "desc": "系统优化设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "remote_access",
+      "category": "系统",
+      "desc": "远程访问设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "time_set",
+      "category": "系统",
+      "desc": "时间设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "upgrade",
+      "category": "系统",
+      "desc": "系统升级（仅查询）",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "upgrade",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Object: {\"auto_upgrade_lib_dpi\":1,\"auto_upgrade_lib_im\":1,\"auto_upgrade_lib_domain\":1,\"a"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": {
+            "auto_upgrade_lib_dpi": 1,
+            "auto_upgrade_lib_im": 1,
+            "auto_upgrade_lib_domain": 1,
+            "auto_upgrade_sec": 1,
+            "libproto_ver": "2.0.467",
+            "libaudit_ver": "2.1.17",
+            "libdomain_ver": "2.1.0",
+            "system_ver": "3.7.21",
+            "build_date": "202508211345",
+            "new_libproto_ver": "2.0.467",
+            "new_libaudit_ver": "2.1.17",
+            "new_libdomain_ver": "2.1.0",
+            "new_system_ver": "3.7.23",
+            "new_build_date": "202606021826",
+            "update_content": "新增：\n1.升级v4.0正式版确认界面，增加快捷备份本机配置",
+            "ignore_upgrade_ver": "",
+            "bootguide": "hd"
+          }
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "backup",
+      "category": "系统",
+      "desc": "备份与还原（仅查询）",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "backup",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[8]",
+          "data[0]_fields": [
+            "name",
+            "date"
+          ],
+          "total": "number: 8"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "name": "2026-06-07-122314.bak",
+              "date": "2026-06-07 12:23:15"
+            },
+            {
+              "name": "2025-10-10-173755.bak",
+              "date": "2025-10-10 17:37:55"
+            },
+            "... 共 8 条"
+          ],
+          "total": 8
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "show_page",
+      "category": "网络",
+      "desc": "首页概览信息",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "wan",
+      "category": "网络",
+      "desc": "WAN 口配置（支持写操作）",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "wan",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[2]",
+          "data[0]_fields": [
+            "opt_type61",
+            "wifi_wisp",
+            "wifi_bssid",
+            "wifi_ssid",
+            "wifi_psk",
+            "ip_mask",
+            "gateway",
+            "username",
+            "policy",
+            "passwd",
+            "timing_rst_switch",
+            "timing_rst_week",
+            "timing_rst_time",
+            "cycle_rst_time",
+            "lte_antenna_switch",
+            "bandlist_5g",
+            "sim_switch",
+            "pppoe_ass_switch",
+            "ass_multi_total",
+            "ass_disc_rst_switch",
+            "ass_rst_check_week",
+            "ass_rst_check_time",
+            "ass_rst_check_interval",
+            "ass_rst_disc_num",
+            "ass_rst_disc_norestart",
+            "ass_check_errip_switch",
+            "ass_check_errip_list",
+            "pppoe_check_errip_switch",
+            "pppoe_check_errip_list",
+            "pppoe_status",
+            "dhcp_status",
+            "lte_pincode",
+            "pppoe_ip_addr",
+            "pppoe_netmask",
+            "pppoe_gateway",
+            "pppoe_updatetime",
+            "pppoe_dns1",
+            "pppoe_dns2",
+            "pppoe_macremote",
+            "dhcp_ip_addr",
+            "dhcp_netmask",
+            "dhcp_gateway",
+            "dhcp_updatetime",
+            "dhcp_dns1",
+            "dhcp_dns2",
+            "dhcp_lease",
+            "lte_dialnum",
+            "lte_apn",
+            "lte_mode",
+            "lte_service",
+            "linkmode",
+            "enable_ipv6",
+            "qos_switch",
+            "check_link_host",
+            "check_link_mode",
+            "link_time",
+            "disc_auto_switch",
+            "default_route",
+            "mru",
+            "mtu",
+            "id",
+            "modified_time",
+            "comment",
+            "name",
+            "bandif",
+            "pppoe_ac",
+            "bandeth",
+            "pppoe_service",
+            "bandmode",
+            "internet",
+            "mac",
+            "speed",
+            "duplex",
+            "upload",
+            "download",
+            "qos_upload",
+            "qos_download",
+            "vendorclass",
+            "clientid",
+            "hostname",
+            "opt_type12",
+            "opt_type60"
+          ],
+          "total": "number: 2"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "opt_type61": 0,
+              "wifi_wisp": 1,
+              "wifi_bssid": "",
+              "wifi_ssid": "",
+              "wifi_psk": "",
+              "ip_mask": "",
+              "gateway": "",
+              "username": "pppoe_account",
+              "policy": 1,
+              "passwd": "******",
+              "timing_rst_switch": 1,
+              "timing_rst_week": "15",
+              "timing_rst_time": "06:30",
+              "cycle_rst_time": 0,
+              "lte_antenna_switch": 0,
+              "bandlist_5g": "1,3,5,8,28,41,77,78,79",
+              "sim_switch": 0,
+              "pppoe_ass_switch": 0,
+              "ass_multi_total": 2,
+              "ass_disc_rst_switch": 1,
+              "ass_rst_check_week": "1234567",
+              "ass_rst_check_time": "05:00-05:30",
+              "ass_rst_check_interval": 1,
+              "ass_rst_disc_num": 1,
+              "ass_rst_disc_norestart": 0,
+              "ass_check_errip_switch": 1,
+              "ass_check_errip_list": "10,172,192.168",
+              "pppoe_check_errip_switch": 0,
+              "pppoe_check_errip_list": "10,172,192.168",
+              "pppoe_status": 0,
+              "dhcp_status": 0,
+              "lte_pincode": "",
+              "pppoe_ip_addr": "",
+              "pppoe_netmask": "",
+              "pppoe_gateway": "",
+              "pppoe_updatetime": 0,
+              "pppoe_dns1": "",
+              "pppoe_dns2": "",
+              "pppoe_macremote": "",
+              "dhcp_ip_addr": "",
+              "dhcp_netmask": "",
+              "dhcp_gateway": "",
+              "dhcp_updatetime": 0,
+              "dhcp_dns1": "",
+              "dhcp_dns2": "",
+              "dhcp_lease": 0,
+              "lte_dialnum": "*99#",
+              "lte_apn": "3gnet",
+              "lte_mode": "auto",
+              "lte_service": "umts_gprs",
+              "linkmode": 0,
+              "enable_ipv6": 0,
+              "qos_switch": 1,
+              "check_link_host": "www.baidu.com",
+              "check_link_mode": 3,
+              "link_time": "00:00-23:59",
+              "disc_auto_switch": 0,
+              "default_route": 0,
+              "mru": 1480,
+              "mtu": 1480,
+              "id": 1,
+              "modified_time": 1775145599,
+              "comment": "",
+              "name": "wan1",
+              "bandif": "00:11:22:33:44:57",
+              "pppoe_ac": "",
+              "bandeth": "eth0",
+              "pppoe_service": "",
+              "bandmode": 0,
+              "internet": 3,
+              "mac": "",
+              "speed": 0,
+              "duplex": 0,
+              "upload": 0,
+              "download": 0,
+              "qos_upload": 6250,
+              "qos_download": 125000,
+              "vendorclass": "",
+              "clientid": "",
+              "hostname": "",
+              "opt_type12": 0,
+              "opt_type60": 0
+            },
+            {
+              "opt_type61": 0,
+              "wifi_wisp": 1,
+              "wifi_bssid": "",
+              "wifi_ssid": "",
+              "wifi_psk": "",
+              "ip_mask": "",
+              "gateway": "",
+              "username": "",
+              "policy": 1,
+              "passwd": "",
+              "timing_rst_switch": 0,
+              "timing_rst_week": "1234567",
+              "timing_rst_time": "12:00",
+              "cycle_rst_time": 0,
+              "lte_antenna_switch": 0,
+              "bandlist_5g": "1,3,5,8,28,41,77,78,79",
+              "sim_switch": 0,
+              "pppoe_ass_switch": 0,
+              "ass_multi_total": 10,
+              "ass_disc_rst_switch": 0,
+              "ass_rst_check_week": "1234567",
+              "ass_rst_check_time": "00:00-08:00",
+              "ass_rst_check_interval": 10,
+              "ass_rst_disc_num": 5,
+              "ass_rst_disc_norestart": 0,
+              "ass_check_errip_switch": 0,
+              "ass_check_errip_list": "10,172,192.168",
+              "pppoe_check_errip_switch": 0,
+              "pppoe_check_errip_list": "10,172,192.168",
+              "pppoe_status": 0,
+              "dhcp_status": 2,
+              "lte_pincode": "",
+              "pppoe_ip_addr": "",
+              "pppoe_netmask": "",
+              "pppoe_gateway": "",
+              "pppoe_updatetime": 0,
+              "pppoe_dns1": "",
+              "pppoe_dns2": "",
+              "pppoe_macremote": "",
+              "dhcp_ip_addr": "192.168.2.2",
+              "dhcp_netmask": "255.255.255.0",
+              "dhcp_gateway": "192.168.2.1",
+              "dhcp_updatetime": 1780278047,
+              "dhcp_dns1": "192.168.2.1",
+              "dhcp_dns2": "",
+              "dhcp_lease": 259200,
+              "lte_dialnum": "*99#",
+              "lte_apn": "3gnet",
+              "lte_mode": "auto",
+              "lte_service": "umts_gprs",
+              "linkmode": 0,
+              "enable_ipv6": 0,
+              "qos_switch": 0,
+              "check_link_host": "www.baidu.com",
+              "check_link_mode": 3,
+              "link_time": "00:00-23:59",
+              "disc_auto_switch": 0,
+              "default_route": 0,
+              "mru": 1480,
+              "mtu": 1480,
+              "id": 2,
+              "modified_time": 1775146050,
+              "comment": "",
+              "name": "wan2",
+              "bandif": "00:11:22:33:44:59",
+              "pppoe_ac": "",
+              "bandeth": "eth2",
+              "pppoe_service": "",
+              "bandmode": 0,
+              "internet": 1,
+              "mac": "",
+              "speed": 0,
+              "duplex": 0,
+              "upload": 0,
+              "download": 0,
+              "qos_upload": 0,
+              "qos_download": 0,
+              "vendorclass": "",
+              "clientid": "",
+              "hostname": "",
+              "opt_type12": 0,
+              "opt_type60": 0
+            }
+          ],
+          "total": 2
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "wan_set",
+      "category": "网络",
+      "desc": "WAN 口高级设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "lan",
+      "category": "网络",
+      "desc": "LAN 口配置",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "lan",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[2]",
+          "data[0]_fields": [
+            "mac",
+            "speed",
+            "duplex",
+            "lan_visit",
+            "linkmode",
+            "policy",
+            "id",
+            "comment",
+            "name",
+            "bandif",
+            "bandeth",
+            "ip_mask",
+            "bandflag",
+            "bandmode"
+          ],
+          "total": "number: 2"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "mac": "",
+              "speed": 0,
+              "duplex": 0,
+              "lan_visit": 1,
+              "linkmode": 4,
+              "policy": 0,
+              "id": 1,
+              "comment": "",
+              "name": "lan1",
+              "bandif": "00:11:22:33:44:58",
+              "bandeth": "eth1",
+              "ip_mask": "10.10.10.1/255.255.255.0",
+              "bandflag": "0",
+              "bandmode": 0
+            },
+            {
+              "mac": "",
+              "speed": 0,
+              "duplex": 0,
+              "lan_visit": 1,
+              "linkmode": 4,
+              "policy": 0,
+              "id": 2,
+              "comment": "server",
+              "name": "lan2",
+              "bandif": "00:11:22:33:44:5a",
+              "bandeth": "eth3",
+              "ip_mask": "10.0.0.1/255.255.255.0",
+              "bandflag": "0",
+              "bandmode": 0
+            }
+          ],
+          "total": 2
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "dhcp",
+      "category": "网络",
+      "desc": "DHCP 服务端配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "dhcp_lease",
+      "category": "网络",
+      "desc": "DHCP 租约列表",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "dhcp_lease",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[19]",
+          "data[0]_fields": [
+            "ip_addr_int",
+            "ip_addr",
+            "mac",
+            "start_time",
+            "end_time",
+            "timeout",
+            "comment",
+            "status",
+            "hostname",
+            "id",
+            "interface"
+          ],
+          "total": "number: 19"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "ip_addr_int": 168430180,
+              "ip_addr": "10.10.10.100",
+              "mac": "00:11:22:33:44:55",
+              "start_time": 1780806550,
+              "end_time": 1780813750,
+              "timeout": 5753,
+              "comment": "",
+              "status": 0,
+              "hostname": "",
+              "id": 1,
+              "interface": "lan1"
+            },
+            {
+              "ip_addr_int": 168430178,
+              "ip_addr": "10.10.10.98",
+              "mac": "00:11:22:33:44:56",
+              "start_time": 1780806670,
+              "end_time": 1780813870,
+              "timeout": 5873,
+              "comment": "Router-LivingRoom",
+              "status": 1,
+              "hostname": "Router-Device",
+              "id": 2,
+              "interface": "lan1"
+            },
+            "... 共 19 条"
+          ],
+          "total": 19
+        }
+      },
+      "actions": {
+        "show": true,
+        "add": true,
+        "edit": true,
+        "del": true
+      },
+      "write_test": {
+        "success": true,
+        "add": true,
+        "edit": true,
+        "del": true,
+        "added_id": 18,
+        "error": null,
+        "add_response": {
+          "RowId": 18,
+          "ErrMsg": "Success"
+        }
+      }
+    },
+    {
+      "func_name": "dhcp_set",
+      "category": "网络",
+      "desc": "DHCP 高级设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "dhcp_dynamic",
+      "category": "网络",
+      "desc": "DHCP 静态分配",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "dns",
+      "category": "网络",
+      "desc": "DNS 设置（代理/DOH）",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "dns_set",
+      "category": "网络",
+      "desc": "DNS 高级设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "static_route",
+      "category": "网络",
+      "desc": "静态路由配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "dnat",
+      "category": "网络",
+      "desc": "端口映射（DNAT）",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "dnat",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[100]",
+          "data[0]_fields": [
+            "interface",
+            "src_addr",
+            "lan_addr",
+            "protocol",
+            "wan_port",
+            "lan_port",
+            "lan_addr_int",
+            "id",
+            "enabled",
+            "comment"
+          ],
+          "total": "number: 103"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "interface": "adsl1",
+              "src_addr": "",
+              "lan_addr": "10.10.10.1",
+              "protocol": "tcp",
+              "wan_port": "50001",
+              "lan_port": "80",
+              "lan_addr_int": 168430081,
+              "id": 1,
+              "enabled": "yes",
+              "comment": "软路由外网端口"
+            },
+            {
+              "interface": "adsl1",
+              "src_addr": "",
+              "lan_addr": "10.0.0.5",
+              "protocol": "tcp+udp",
+              "wan_port": "53005",
+              "lan_port": "3389",
+              "lan_addr_int": 167772165,
+              "id": 2,
+              "enabled": "yes",
+              "comment": ""
+            },
+            "... 共 100 条"
+          ],
+          "total": 103
+        }
+      },
+      "actions": {
+        "show": true,
+        "add": true,
+        "edit": true,
+        "del": true
+      },
+      "write_test": {
+        "success": true,
+        "add": true,
+        "edit": true,
+        "del": true,
+        "added_id": 105,
+        "error": null,
+        "add_response": {
+          "RowId": 105,
+          "ErrMsg": "Success"
+        }
+      }
+    },
+    {
+      "func_name": "snat",
+      "category": "网络",
+      "desc": "NAT 规则（SNAT）",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "nat",
+      "category": "网络",
+      "desc": "NAT 规则",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "arp",
+      "category": "网络",
+      "desc": "ARP 绑定",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "arp",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[31]",
+          "data[0]_fields": [
+            "ip_addr_int",
+            "ip_addr",
+            "id",
+            "mac",
+            "interface",
+            "bind_type",
+            "bind_state",
+            "comment"
+          ],
+          "total": "number: 31"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "ip_addr_int": 167772165,
+              "ip_addr": "10.0.0.5",
+              "id": 1,
+              "mac": "00:11:22:33:44:5c",
+              "interface": "lan2",
+              "bind_type": "1",
+              "bind_state": "1",
+              "comment": "VM-01"
+            },
+            {
+              "ip_addr_int": 167772166,
+              "ip_addr": "10.0.0.6",
+              "id": 2,
+              "mac": "00:11:22:33:44:5d",
+              "interface": "lan2",
+              "bind_type": "1",
+              "bind_state": "1",
+              "comment": "VM-03"
+            },
+            "... 共 31 条"
+          ],
+          "total": 31
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": {
+        "success": false,
+        "add": false,
+        "edit": false,
+        "del": false,
+        "added_id": null,
+        "error": "add 失败: {\"Result\":30001,\"ErrMsg\":\"(ip_addr)已有相同内容存在\",\"ErrKeyUnique\":\"ip_addr\",\"RowId\":0}"
+      }
+    },
+    {
+      "func_name": "dhcp_static",
+      "category": "网络",
+      "desc": "DHCP 静态绑定（MAC/IP 绑定）",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "dhcp_static",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[19]",
+          "data[0]_fields": [
+            "interface",
+            "hostname",
+            "ip_addr_int",
+            "ip_addr",
+            "mac",
+            "start_time",
+            "end_time",
+            "timeout",
+            "comment",
+            "status",
+            "id"
+          ],
+          "total": "number: 19"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "interface": "lan1",
+              "hostname": "",
+              "ip_addr_int": 168430180,
+              "ip_addr": "10.10.10.100",
+              "mac": "00:11:22:33:44:55",
+              "start_time": 1780806550,
+              "end_time": 1780813750,
+              "timeout": 5751,
+              "comment": "",
+              "status": 0,
+              "id": 1
+            },
+            {
+              "interface": "lan1",
+              "hostname": "Router-Device",
+              "ip_addr_int": 168430178,
+              "ip_addr": "10.10.10.98",
+              "mac": "00:11:22:33:44:56",
+              "start_time": 1780806670,
+              "end_time": 1780813870,
+              "timeout": 5871,
+              "comment": "Router-LivingRoom",
+              "status": 1,
+              "id": 2
+            },
+            "... 共 19 条"
+          ],
+          "total": 19
+        }
+      },
+      "actions": {
+        "show": true,
+        "add": true,
+        "del": true
+      },
+      "write_test": {
+        "success": true,
+        "add": true,
+        "edit": false,
+        "del": true,
+        "added_id": 18,
+        "error": null,
+        "add_response": {
+          "RowId": 18,
+          "ErrMsg": "Success"
+        }
+      }
+    },
+    {
+      "func_name": "monitor_lanip",
+      "category": "网络",
+      "desc": "LAN 口在线设备列表",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "monitor_lanip",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[23]",
+          "data[0]_fields": [
+            "link_addr",
+            "bssid",
+            "uprate",
+            "downrate",
+            "timestamp",
+            "client_model",
+            "client_typeid",
+            "dtalk_name",
+            "id",
+            "signal",
+            "auth_type",
+            "upload",
+            "ssid",
+            "apname",
+            "webid",
+            "reject",
+            "apmac",
+            "username",
+            "ppptype",
+            "mac",
+            "total_up",
+            "frequencies",
+            "comment",
+            "client_type",
+            "ip_addr_int",
+            "connect_num",
+            "ip_addr",
+            "uptime",
+            "client_device",
+            "total_down",
+            "ac_gid",
+            "download",
+            "hostname"
+          ],
+          "total": "number: 23"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "link_addr": "",
+              "bssid": "",
+              "uprate": "",
+              "downrate": "",
+              "timestamp": 1780781525,
+              "client_model": "Camera-01",
+              "client_typeid": 109020009,
+              "dtalk_name": "",
+              "id": 1,
+              "signal": "",
+              "auth_type": 0,
+              "upload": 0,
+              "ssid": "",
+              "apname": "",
+              "webid": 0,
+              "reject": 0,
+              "apmac": "",
+              "username": "",
+              "ppptype": "",
+              "mac": "00:11:22:33:44:5b",
+              "total_up": 0,
+              "frequencies": "",
+              "comment": "",
+              "client_type": "Unknown",
+              "ip_addr_int": 168430115,
+              "connect_num": 1,
+              "ip_addr": "10.10.10.35",
+              "uptime": "2026-06-07 05:32:05",
+              "client_device": "Camera",
+              "total_down": 0,
+              "ac_gid": 0,
+              "download": 0,
+              "hostname": ""
+            },
+            {
+              "link_addr": "",
+              "bssid": "",
+              "uprate": "",
+              "downrate": "",
+              "timestamp": 1780785156,
+              "client_model": "",
+              "client_typeid": 0,
+              "dtalk_name": "",
+              "id": 2,
+              "signal": "",
+              "auth_type": 0,
+              "upload": 0,
+              "ssid": "",
+              "apname": "",
+              "webid": 0,
+              "reject": 0,
+              "apmac": "",
+              "username": "",
+              "ppptype": "",
+              "mac": "00:11:22:33:44:5e",
+              "total_up": 497846,
+              "frequencies": "",
+              "comment": "VM-02",
+              "client_type": "Unknown",
+              "ip_addr_int": 167772168,
+              "connect_num": 2,
+              "ip_addr": "10.0.0.8",
+              "uptime": "2026-06-07 06:32:36",
+              "client_device": "Unknown",
+              "total_down": 655728,
+              "ac_gid": 0,
+              "download": 0,
+              "hostname": "server-01"
+            },
+            "... 共 23 条"
+          ],
+          "total": 23
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "multi_wan",
+      "category": "网络",
+      "desc": "多 WAN 策略配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "load_balance",
+      "category": "网络",
+      "desc": "负载均衡设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "mac_vlan",
+      "category": "网络",
+      "desc": "MAC VLAN 配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "vlan",
+      "category": "网络",
+      "desc": "VLAN 配置",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "vlan",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[0]",
+          "total": "number: 0"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": "[] (空)",
+          "total": 0
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "bond",
+      "category": "网络",
+      "desc": "链路聚合（Bond）",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "switch",
+      "category": "网络",
+      "desc": "交换机配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "ip_binding",
+      "category": "网络",
+      "desc": "IP/MAC 绑定",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "mac_access",
+      "category": "网络",
+      "desc": "MAC 访问控制",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "simple_qos",
+      "category": "流控",
+      "desc": "简单限速（IP 限速）",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "simple_qos",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[0]",
+          "total": "number: 0"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": "[] (空)",
+          "total": 0
+        }
+      },
+      "actions": {
+        "show": true,
+        "add": true,
+        "del": true
+      },
+      "write_test": {
+        "success": true,
+        "add": true,
+        "edit": false,
+        "del": true,
+        "added_id": 1,
+        "error": null,
+        "add_response": {
+          "RowId": 1,
+          "ErrMsg": "Success"
+        }
+      }
+    },
+    {
+      "func_name": "smart_qos",
+      "category": "流控",
+      "desc": "智能流控",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "bandwidth",
+      "category": "流控",
+      "desc": "带宽管理",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "bandwidth_set",
+      "category": "流控",
+      "desc": "带宽管理设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "ip_limit",
+      "category": "流控",
+      "desc": "连接数限制",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "flow_control",
+      "category": "流控",
+      "desc": "流量控制",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "protocol_ctrl",
+      "category": "流控",
+      "desc": "协议控制",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "acl",
+      "category": "安全",
+      "desc": "ACL 访问控制规则",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "acl",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[8]",
+          "data[0]_fields": [
+            "src_area_code",
+            "dst_type",
+            "dst_area_code",
+            "dst_addr",
+            "src6_addr",
+            "dst6_addr",
+            "src6_mode",
+            "dst6_mode",
+            "src6_suffix",
+            "dst6_suffix",
+            "src6_mac",
+            "dst6_mac",
+            "protocol",
+            "src_port",
+            "dst_port",
+            "week",
+            "id",
+            "enabled",
+            "ip_type",
+            "comment",
+            "action",
+            "dir",
+            "ctdir",
+            "iinterface",
+            "ointerface",
+            "src_addr",
+            "time",
+            "src_type"
+          ],
+          "total": "number: 8"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "src_area_code": "",
+              "dst_type": 0,
+              "dst_area_code": "",
+              "dst_addr": "10.0.0.1,10.10.10.1",
+              "src6_addr": "",
+              "dst6_addr": "",
+              "src6_mode": 0,
+              "dst6_mode": 0,
+              "src6_suffix": "",
+              "dst6_suffix": "",
+              "src6_mac": "",
+              "dst6_mac": "",
+              "protocol": "tcp",
+              "src_port": "",
+              "dst_port": "",
+              "week": "1234567",
+              "id": 1,
+              "enabled": "yes",
+              "ip_type": "4",
+              "comment": "",
+              "action": "drop",
+              "dir": "input",
+              "ctdir": 0,
+              "iinterface": "any",
+              "ointerface": "any",
+              "src_addr": "10.0.0.6-10.0.0.99",
+              "time": "00:00-23:59",
+              "src_type": 0
+            },
+            {
+              "src_area_code": "",
+              "dst_type": 0,
+              "dst_area_code": "",
+              "dst_addr": "10.0.0.0/24",
+              "src6_addr": "",
+              "dst6_addr": "",
+              "src6_mode": 0,
+              "dst6_mode": 0,
+              "src6_suffix": "",
+              "dst6_suffix": "",
+              "src6_mac": "",
+              "dst6_mac": "",
+              "protocol": "any",
+              "src_port": "",
+              "dst_port": "",
+              "week": "1234567",
+              "id": 2,
+              "enabled": "yes",
+              "ip_type": "4",
+              "comment": "",
+              "action": "drop",
+              "dir": "forward",
+              "ctdir": 0,
+              "iinterface": "any",
+              "ointerface": "any",
+              "src_addr": "10.10.10.2-10.10.10.255",
+              "time": "00:00-23:59",
+              "src_type": 0
+            },
+            "... 共 8 条"
+          ],
+          "total": 8
+        }
+      },
+      "actions": {
+        "show": true,
+        "add": true,
+        "edit": true,
+        "del": true
+      },
+      "write_test": {
+        "success": true,
+        "add": true,
+        "edit": true,
+        "del": true,
+        "added_id": 9,
+        "error": null,
+        "add_response": {
+          "RowId": 9,
+          "ErrMsg": "Success"
+        }
+      }
+    },
+    {
+      "func_name": "mac_filter",
+      "category": "安全",
+      "desc": "MAC 地址过滤",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "url_filter",
+      "category": "安全",
+      "desc": "URL 过滤",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "url_redirect",
+      "category": "安全",
+      "desc": "URL 重定向",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "url_redirect",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[0]",
+          "total": "number: 0"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": "[] (空)",
+          "total": 0
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "attack_defend",
+      "category": "安全",
+      "desc": "攻击防御配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "firewall",
+      "category": "安全",
+      "desc": "防火墙规则",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "ip_filter",
+      "category": "安全",
+      "desc": "IP 过滤",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "behavior_ctrl",
+      "category": "安全",
+      "desc": "行为管理",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "openvpn",
+      "category": "VPN",
+      "desc": "OpenVPN 服务端",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "openvpn_client",
+      "category": "VPN",
+      "desc": "OpenVPN 客户端",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "l2tp",
+      "category": "VPN",
+      "desc": "L2TP 服务端",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "l2tp_client",
+      "category": "VPN",
+      "desc": "L2TP 客户端",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "l2tp_client",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[0]",
+          "total": "number: 0"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": "[] (空)",
+          "total": 0
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "pptp",
+      "category": "VPN",
+      "desc": "PPTP 服务端",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "pptp_client",
+      "category": "VPN",
+      "desc": "PPTP 客户端",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "pptp_client",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[0]",
+          "total": "number: 0"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": "[] (空)",
+          "total": 0
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "ipsec",
+      "category": "VPN",
+      "desc": "IPSec VPN",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "wireguard",
+      "category": "VPN",
+      "desc": "WireGuard VPN",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "vpn",
+      "category": "VPN",
+      "desc": "VPN 综合设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "pppoe_server",
+      "category": "认证",
+      "desc": "PPPoE 服务端",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "pppoe_server",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[1]",
+          "data[0]_fields": [
+            "id",
+            "enabled",
+            "server_name",
+            "force_verify_name",
+            "server_ip",
+            "dns1",
+            "dns2",
+            "authmode",
+            "nas_identifier",
+            "nas_ip_address",
+            "radius_ip",
+            "secret",
+            "authport",
+            "accountport",
+            "comment",
+            "addr_pool",
+            "interface",
+            "rate_limit_lan",
+            "drop_client",
+            "force_pppoe",
+            "enhance_check",
+            "share_deny",
+            "bind_vlan",
+            "verify_vlan",
+            "bind_iface",
+            "mtu",
+            "mru",
+            "lcp_echo_interval",
+            "lcp_echo_failure",
+            "maxconnect",
+            "restart_timer",
+            "restart_week",
+            "restart_time"
+          ]
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "id": 1,
+              "enabled": "no",
+              "server_name": "iKuai",
+              "force_verify_name": 0,
+              "server_ip": "10.1.1.1",
+              "dns1": "223.5.5.5",
+              "dns2": "114.114.114.114",
+              "authmode": 0,
+              "nas_identifier": "iKuai",
+              "nas_ip_address": "",
+              "radius_ip": "127.0.0.1",
+              "secret": "123",
+              "authport": 1812,
+              "accountport": 1813,
+              "comment": "",
+              "addr_pool": "10.1.1.2-10.1.1.254",
+              "interface": "lan1",
+              "rate_limit_lan": 1,
+              "drop_client": 1,
+              "force_pppoe": 0,
+              "enhance_check": 1,
+              "share_deny": 0,
+              "bind_vlan": 0,
+              "verify_vlan": 1,
+              "bind_iface": 0,
+              "mtu": 1480,
+              "mru": 1480,
+              "lcp_echo_interval": 10,
+              "lcp_echo_failure": 3,
+              "maxconnect": 0,
+              "restart_timer": 0,
+              "restart_week": 1234567,
+              "restart_time": "06:00"
+            }
+          ]
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "radius",
+      "category": "认证",
+      "desc": "RADIUS 认证",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "web_auth",
+      "category": "认证",
+      "desc": "WEB 认证配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "web_auth_set",
+      "category": "认证",
+      "desc": "WEB 认证高级设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "ddns",
+      "category": "应用",
+      "desc": "动态域名解析 DDNS",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "ddns",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[4]",
+          "data[0]_fields": [
+            "cf_token",
+            "account",
+            "line",
+            "interface",
+            "result",
+            "ipaddress",
+            "domain",
+            "id",
+            "enabled",
+            "mode",
+            "location",
+            "mac",
+            "duid",
+            "server",
+            "top_domain",
+            "username",
+            "passwd",
+            "type"
+          ],
+          "total": "number: 4"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "cf_token": 0,
+              "account": "example_user",
+              "line": "",
+              "interface": "auto",
+              "result": "成功",
+              "ipaddress": "240e:xxxx::xxx",
+              "domain": "example.ikuai.com",
+              "id": 1,
+              "enabled": "yes",
+              "mode": 2,
+              "location": 0,
+              "mac": "",
+              "duid": "000100012f868652100000000007",
+              "server": "huaweicloud.com",
+              "top_domain": "example.ikuai.com",
+              "username": "ddns_user",
+              "passwd": "******",
+              "type": "AAAA"
+            },
+            {
+              "cf_token": 0,
+              "account": "example_user",
+              "line": "",
+              "interface": "adsl1",
+              "result": "成功",
+              "ipaddress": "x.x.x.x",
+              "domain": "example.ikuai.com",
+              "id": 2,
+              "enabled": "yes",
+              "mode": 0,
+              "location": 0,
+              "mac": "",
+              "duid": "",
+              "server": "huaweicloud.com",
+              "top_domain": "example.ikuai.com",
+              "username": "ddns_user",
+              "passwd": "******",
+              "type": "A"
+            },
+            "... 共 4 条"
+          ],
+          "total": 4
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "upnp",
+      "category": "应用",
+      "desc": "UPnP 设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "snmp",
+      "category": "应用",
+      "desc": "SNMP 设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "wifi",
+      "category": "应用",
+      "desc": "WiFi 设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "wifi_client",
+      "category": "应用",
+      "desc": "WiFi 客户端列表",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "sms",
+      "category": "应用",
+      "desc": "短信通知配置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "alarm",
+      "category": "应用",
+      "desc": "告警设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "cloud",
+      "category": "应用",
+      "desc": "爱快云绑定",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "ipv6",
+      "category": "应用",
+      "desc": "IPv6 设置",
+      "supported": true,
+      "request": {
+        "url": "/Action/call",
+        "method": "POST",
+        "contentType": "application/json"
+      },
+      "param_example": {
+        "func_name": "ipv6",
+        "action": "show",
+        "param": {
+          "TYPE": "data,total",
+          "limit": "0,20",
+          "ORDER_BY": "",
+          "ORDER": ""
+        }
+      },
+      "response_structure": {
+        "Result": "Number (30000=成功)",
+        "ErrMsg": "String (成功=Success)",
+        "Data": {
+          "data": "Array[2]",
+          "data[0]_fields": [
+            "ipv6_gateway",
+            "preferred_lft",
+            "dhcp6_dns1",
+            "dhcp6_dns2",
+            "id",
+            "enabled",
+            "interface",
+            "internet",
+            "prefix",
+            "prefix_hint",
+            "force_prefix",
+            "force_gen_duid",
+            "link_addr",
+            "dhcp6_ip_gateway",
+            "dhcp6_prefix1",
+            "valid_lft",
+            "ipv6_addr",
+            "dhcp6_ip_addr"
+          ],
+          "total": "number: 2"
+        }
+      },
+      "response_example": {
+        "Result": 30000,
+        "ErrMsg": "Success",
+        "Data": {
+          "data": [
+            {
+              "ipv6_gateway": "",
+              "preferred_lft": "150416",
+              "dhcp6_dns1": "240e:42:c000::1",
+              "dhcp6_dns2": "240e:42:c000::2",
+              "id": 1,
+              "enabled": "yes",
+              "interface": "adsl1",
+              "internet": "dhcp",
+              "prefix": "auto",
+              "prefix_hint": "",
+              "force_prefix": 0,
+              "force_gen_duid": 1,
+              "link_addr": "fe80::518:10a7:5349:280c",
+              "dhcp6_ip_gateway": "fe80::72c7:f2ff:fe70:1092",
+              "dhcp6_prefix1": "240e:314:e318:7b00::/56",
+              "valid_lft": "236816",
+              "ipv6_addr": "",
+              "dhcp6_ip_addr": "240e:315:e301:2747:8dfe:672d:47a7:1016/64"
+            },
+            {
+              "preferred_lft": "",
+              "dhcp6_dns1": "",
+              "dhcp6_dns2": "",
+              "id": 2,
+              "enabled": "no",
+              "interface": "wan2",
+              "internet": "dhcp",
+              "prefix": "auto",
+              "prefix_hint": "",
+              "force_prefix": 0,
+              "force_gen_duid": 1,
+              "link_addr": "fe80::62be:b4ff:fe0b:358e",
+              "dhcp6_ip_gateway": "",
+              "dhcp6_prefix1": "",
+              "valid_lft": "",
+              "dhcp6_ip_addr": ""
+            }
+          ],
+          "total": 2
+        }
+      },
+      "actions": {
+        "show": true
+      },
+      "write_test": null
+    },
+    {
+      "func_name": "proxy",
+      "category": "应用",
+      "desc": "代理设置",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    },
+    {
+      "func_name": "docker",
+      "category": "应用",
+      "desc": "Docker 管理",
+      "supported": false,
+      "actions": {},
+      "write_test": null
+    }
+  ]
+}
